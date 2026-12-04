@@ -29,6 +29,15 @@
       "operator": "https://bixi.com/en/open-data/",
       "maxCaptures": 168,
       "slug": "montreal"
+    },
+    {
+      "id": "sobi-hamilton",
+      "label": "Hamilton · SoBi",
+      "city": "Hamilton",
+      "province": "Ontario",
+      "timezone": "America/Toronto",
+      "maxCaptures": 168,
+      "slug": "hamilton"
     }
   ],
   "historyDays": 28,

@@ -1,7 +1,7 @@
 {
   "id": "dockdiary",
   "title": "Dock Diary",
-  "description": "Find bikes and return spaces in Vancouver, Toronto and Montréal, then compare a station’s saved readings by day and hour.",
+  "description": "Find bike-share stations in Vancouver, Toronto, Montréal and Hamilton. Sort by bikes or return spaces and explore a station’s saved history by local hour.",
   "category": "places",
   "tags": [
     "bike share",
@@ -11,7 +11,9 @@
     "availability",
     "history",
     "Toronto",
-    "Montréal"
+    "Montréal",
+    "Hamilton",
+    "Canada"
   ],
   "icon": "bike",
   "url": "/dockdiary/",
@@ -20,7 +22,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "CityBikes station availability with retained hourly captures and optional current network lookups.",
+    "detail": "CityBikes readings for four Canadian networks, with optional manual lookups for other cities.",
     "cadence": "Hourly"
   },
   "result_directory": {

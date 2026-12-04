@@ -2,3 +2,43 @@
 
 .city-links{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}.city-links a{padding:.45rem 1rem;border:1px solid #94adc1;border-radius:4px;text-decoration:none;font-weight:650}.city-links a:hover{color:#fff;background:#294963}.hero-link{margin-top:1rem}
 .city-page{max-width:64rem;margin:0 auto 4rem;padding:2rem clamp(1rem,4vw,3rem);background:#fff;border-top:4px solid var(--orange)}.city-page h1{font-size:clamp(2rem,5vw,3.6rem)}.city-page h2{margin:2rem 0 .7rem}.city-page p{margin:.7rem 0}.city-page .lead{font-size:1.2rem}.city-page .cities{padding-left:1.3rem}.city-page .cities li{margin:1em 0}.city-page table{width:100%;border-collapse:collapse;font-size:.95rem}.city-page td,.city-page th{text-align:left;padding:.45rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere;white-space:normal}.city-page summary{padding:.65rem;cursor:pointer;font-weight:650}.city-page details{border-bottom:1px solid var(--line)}.city-page p a,.city-page li a,.city-page th a{color:#185183}.city-page .lead strong{white-space:nowrap}
+
+.hero{padding-block:2.25rem}
+.hero-art{transform:scale(.85)}
+.controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:1.35rem}
+.files{grid-column:1/-1}
+.files summary{cursor:pointer;font-weight:650}
+.files .actions{margin-top:.8rem;display:flex;flex-direction:row;gap:.75rem;align-items:baseline;flex-wrap:wrap}
+.files .actions>*{flex:1 1 12rem;margin:0}
+.workspace{grid-template-columns:minmax(18rem,28%) minmax(0,1fr);gap:2rem;margin-top:2rem}
+.stations{display:grid;grid-auto-rows:max-content;max-height:none;overflow:visible;padding:0;gap:.65rem}
+.station-result{display:grid;gap:.4rem;height:auto;min-height:5rem;padding:.85rem 1rem;overflow-wrap:anywhere}
+.station-result strong{font-size:1rem;line-height:1.4}
+.station-result span{margin:0;line-height:1.5;font-weight:500;font-variant-numeric:tabular-nums}
+.pager{display:flex;gap:.75rem;margin:.65rem 0 1rem}
+.pager button{flex:1}
+.station-card,.network-heading{overflow-wrap:anywhere}
+.station-stats{flex-wrap:wrap}
+.back-list{display:none}
+#hours{max-width:20rem;margin-bottom:.85rem}
+.heatmap:not(.all-hours){min-width:0;max-width:44rem}
+.heatmap:not(.all-hours) button{min-height:44px;font-size:.9rem}
+.heatmap.all-hours{min-width:65rem}
+.heatmap button[aria-pressed=true]{outline:2px solid var(--orange);outline-offset:-2px}
+.city-page table{table-layout:fixed}
+.city-page table th:first-child{width:50%}
+.city-page tbody th a{display:block;padding-block:.35rem;line-height:1.45}
+.city-fields{display:grid;grid-template-columns:2fr 1fr;gap:1rem}
+.city-fields label{min-width:0}
+.city-fields input,.city-fields select{margin-top:.3rem}
+@media(max-width:850px){
+ .workspace{grid-template-columns:minmax(0,1fr)}
+ .back-list{display:inline-block;margin-bottom:1rem}
+ .controls,.city-fields{grid-template-columns:minmax(0,1fr)}
+ .station-card{padding:1.15rem}
+ .hero{padding-block:1.6rem}
+ .heatmap:not(.all-hours) button{font-size:.74rem}
+ .heatmap:not(.all-hours) th:first-child{width:2rem}
+ .city-page table{font-size:.85rem}
+ .city-page td,.city-page th{padding:.5rem .2rem}
+}

@@ -15,3 +15,20 @@ test('rejects duplicate station rows and malformed receipt counts',()=>{assert.t
 test('search and filters derive from captured values',()=>{const a=receipt([record('Granville',0,2),record('Waterfront',3,0)]);assert.equal(matchingRows(a,a.captures[0],'gran')[0][0],'Granville');assert.equal(matchingRows(a,a.captures[0],'','full')[0][0],'Waterfront');assert.equal(matchingRows(a,a.captures[0],'missing').length,0);});
 test('CSV quotes untrusted metadata and prevents spreadsheet formulas',()=>{const a=receipt([record('s',1,null)]);a.stations.s.name='=cmd,"text"';const out=csv(a,a.captures[0]);assert.match(out,/'=cmd,""text""/);assert.match(out,/observed_at/);});
 test('missing and paused readings are never zero samples',()=>{const a=receipt([record('s',null,0,{returning:false})]);assert.equal(heatmap(a,'s','bikes').samples,0);assert.equal(heatmap(a,'s','docks').samples,0);});
+
+import {networkList,readings} from '../web/model.mjs';
+test('Canada first with accent-insensitive search and optional international networks',()=>{
+ const list=[{city:'Montréal',country:'CA',id:'m'},{city:'Paris',country:'FR',id:'p'}];
+ assert.deepEqual(networkList(list,'montreal','canada',new Set()),[list[0]]);
+ assert.deepEqual(networkList(list,'','canada',new Set()),[list[0]]);
+ assert.equal(networkList(list,'','world',new Set()).length,2);
+});
+test('station rankings and filters use each service independently and retain real zero',()=>{
+ const a=receipt([record('paused',80,9,{renting:false}),record('empty',0,5),record('ready',3,2),
+                  record('old',90,1,{last_updated:'2026-11-20T10:00:00Z'})]);
+ const rows=(filter,sort)=>matchingRows(a,a.captures[0],'',filter,60,sort).map(r=>r[0]);
+ assert.deepEqual(rows('bikes','bikes'),['ready']);
+ assert.deepEqual(rows('docks','docks'),['paused','empty','ready']);
+ assert.deepEqual(rows('all','bikes').slice(0,2),['ready','empty']);
+ assert.deepEqual(readings(a.captures[0].rows.find(r=>r[0]==='old'),captureAt),['stale','stale']);
+});

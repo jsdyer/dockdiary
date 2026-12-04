@@ -1,28 +1,28 @@
 # Dock Diary
 
-A bike-share station explorer and sampled-availability diary, with retained captures for Vancouver’s Mobi, Bike Share Toronto and BIXI Montréal. The public app reads retained hourly captures, searches the full CityBikes directory, supports a manual current lookup for any station-based network, and compares station observations by local weekday/hour. No account or API key is needed.
+A bike-share station explorer and sampled-availability diary, with retained captures for Vancouver’s Mobi, Bike Share Toronto, BIXI Montréal and Hamilton’s SoBi. The public app reads retained hourly captures, searches the full CityBikes directory, supports a manual current lookup for any station-based network, and compares station observations by local weekday/hour. No account or API key is needed.
 
 <!-- coolcode:guide -->
-Choose a saved city to see the latest local check, how many reporting stations had a bike or return space, and when the retained window began. Each station links to its interactive weekday/hour history. Toronto and Montréal began with an actual capture on November 28, 2026. A saved reading is a sample and cannot establish how long a station stayed empty. For a current check, choose Fetch current availability. Download a diary to keep manual lookups.
+Start with a Canadian city guide. Search a street or sort by most bikes or return spaces. The diary shows six stations per page. Choose one, then select a six-hour period or all 24 hours to inspect samples. Hamilton’s saved history starts December 4, 2026. Choose a saved city to see the latest local check, how many reporting stations had a bike or return space, and when the retained window began. Each station links to its interactive weekday/hour history. Toronto and Montréal began with an actual capture on November 28, 2026. A saved reading is a sample and cannot establish how long a station stayed empty. For a current check, choose Fetch current availability. Download a diary to keep manual lookups.
 <!-- /coolcode:guide -->
 
 ## Use it
 
-[Browse the Vancouver, Toronto and Montréal station guides](https://coolcode.ca/dockdiary/cities/).
+[Browse the Vancouver, Toronto, Montréal and Hamilton station guides](https://coolcode.ca/dockdiary/cities/).
 
 1. Open [Dock Diary](https://coolcode.ca/dockdiary/). The saved Mobi capture loads immediately without contacting CityBikes.
-2. Search stations by name or ID. Filter empty, full, paused or stale station readings. Select any result to see its timestamp, counts and an OpenStreetMap link.
+2. Search stations by name or ID. Filter for bikes or return spaces, empty, full, paused or stale readings. Sort by usable counts. Missing, paused and stale counts remain outside the available totals. Select any result to see its timestamp, counts and an OpenStreetMap link.
 3. Change **Dated capture** to inspect an earlier saved response. Its counts and freshness are calculated for that response; its history stops at that capture.
 4. A station's heatmap groups source observations by the chosen IANA time zone. Click an hour to inspect its denominator. Asterisks identify cells below the configurable minimum sample count (three initially).
-5. Use the full network directory to choose another city and **Fetch current availability**. New queries are opt-in, one request per click with a 30-second cooldown. A failed lookup retains the previous visible result. Networks with only roaming vehicles and no stations are explicitly unsupported by this station diary.
-6. **Save diary JSON** downloads all captures held for the displayed network. **Export capture CSV** downloads the selected capture. **Import a diary** merges the same network's captures in tab memory; these never automatically enter the public repository. Imported files are capped at 30 MB and validated.
+5. The directory opens on Canada. Select **Worldwide** for the full directory. Choose another city and **Fetch current availability**. New queries are opt-in, one request per click with a 30-second cooldown. A failed lookup retains the previous visible result. Networks with only roaming vehicles and no stations are explicitly unsupported by this station diary.
+6. Open **Import or export data**. **Save diary JSON** downloads all captures held for the displayed network. **Export capture CSV** downloads the selected capture. **Import a diary** merges the same network's captures in tab memory; these never automatically enter the public repository. Imported files are capped at 30 MB and validated.
 
 For example, three distinct Monday 08:00 station observations with bike counts 0, 3 and 0 show **67%** sampled unavailability. They do not show that the station was empty for 40 minutes. At launch most cells have no samples; useful comparisons require repeated observations over time.
 
 ## Data and interpretation
 
 - Source: [CityBikes v2](https://docs.citybik.es/api/) and [API schema](https://api.citybik.es/v2/), supplied by [CityBikes](https://citybik.es/). This project visibly attributes and links CityBikes under its [terms](https://docs.citybik.es/api/tos).
-- Basic public access is limited to **300 requests per hour**. This collector normally makes four requests each hour: the directory and three configured networks. Request a key from CityBikes only if a future deployment genuinely needs more; do not add one to browser code.
+- Basic public access is limited to **300 requests per hour**. This collector normally makes five requests each hour for the directory and four configured networks. Request a key from CityBikes only if a future deployment genuinely needs more; do not add one to browser code.
 - The initial directory was fetched on 23 November 2026 and contains **815 networks**. The initial Mobi capture contains **261 stations**. These are initial source counts, not limits; the UI derives them from the actual directory and selected capture.
 - Available bikes and empty docks are instantaneous source values. They are not demand, trip counts or durations. Maintenance, rebalancing and service pauses can affect them. Unknown values remain null; zero remains zero.
 - `capturedAt` is our retrieval timestamp. Each observation also preserves the provider's station update timestamp, using `extra.last_updated` when supplied and the CityBikes station timestamp otherwise. CityBikes' duplicated `+00:00Z` suffix is normalized, and naive source timestamps are treated as UTC.
@@ -32,7 +32,7 @@ For example, three distinct Monday 08:00 station observations with bike counts 0
 
 ## Expand or customize
 
-Edit **`web/config.json`**. Defaults are conveniences, never an exclusive UI list. The browser directory permits all station-based networks returned by CityBikes. The three configured cities share the same validated CityBikes collector. Operator references are [Mobi](https://www.mobibikes.ca/), [Bike Share Toronto](https://bikesharetoronto.com/) and [BIXI Montréal open data](https://bixi.com/en/open-data/). Toronto and Montréal retain at most 168 captures each to keep the larger station files manageable. Vancouver retains up to 672. All three have a 28-day age ceiling; each city guide gives its actual retained range. The offline build generates each city page and the tool sitemap from the same archived values.
+Edit **`web/config.json`**. Defaults are conveniences, never an exclusive UI list. The browser directory permits all station-based networks returned by CityBikes. The four configured cities share the same validated CityBikes collector. Operator references are [Mobi](https://www.mobibikes.ca/), [Bike Share Toronto](https://bikesharetoronto.com/) and [BIXI Montréal open data](https://bixi.com/en/open-data/). Hamilton began with a real CityBikes capture on December 4, 2026. Its first 201 stations do not imply earlier history. Québec City and Saguenay are available for manual checks when listed. Seasonal pauses can leave a network with no usable current readings. Toronto, Hamilton and Montréal retain at most 168 captures each to keep the larger station files manageable. Vancouver retains up to 672. All three have a 28-day age ceiling; each city guide gives its actual retained range. The offline build generates each city page and the tool sitemap from the same archived values.
 
 The full configuration fields are:
 

@@ -30,7 +30,29 @@ export function mergeArchives(old,added,limit=672){validateArchive(added);if(!ol
 export function ageMinutes(row,capturedAt){return (Date.parse(capturedAt)-Date.parse(row[3]))/60000;}
 export function status(row,capturedAt,stale=60){if(ageMinutes(row,capturedAt)>stale)return 'Stale reading';if(row[4]===false&&row[5]===false)return 'Service paused';if(row[1]===0&&row[2]===0)return 'No bikes or spaces';if(row[4]===false)return 'Rentals paused';if(row[5]===false)return 'Returns paused';if(row[1]===0)return 'No bikes';if(row[2]===0)return 'No spaces';if(row[1]===null||row[2]===null)return 'Partial reading';return 'Bikes & spaces';}
 export function stats(capture,stale=60){let bikes=0,docks=0,bikeKnown=0,dockKnown=0,empty=0,full=0,paused=0,staleCount=0;for(const r of capture.rows){if(ageMinutes(r,capture.capturedAt)>stale){staleCount++;continue;}if(r[4]===false||r[5]===false)paused++;if(r[1]!==null&&r[4]!==false){bikes+=r[1];bikeKnown++;if(r[1]===0)empty++;}if(r[2]!==null&&r[5]!==false){docks+=r[2];dockKnown++;if(r[2]===0)full++;}}return {bikes,docks,bikeKnown,dockKnown,empty,full,paused,stale:staleCount,total:capture.rows.length};}
-export function matchingRows(archive,capture,query='',filter='all',stale=60){const q=query.toLowerCase().trim();return capture.rows.filter(r=>{if(!(`${archive.stations[r[0]].name} ${r[0]}`).toLowerCase().includes(q))return false;const s=status(r,capture.capturedAt,stale);if(filter==='empty')return s==='No bikes'||s==='No bikes or spaces';if(filter==='full')return s==='No spaces'||s==='No bikes or spaces';if(filter==='paused')return s.includes('paused');if(filter==='stale')return s==='Stale reading';return true;}).sort((a,b)=>archive.stations[a[0]].name.localeCompare(archive.stations[b[0]].name));}
+export const fold=text=>text.normalize('NFD').replace(/\p{M}/gu,'').trim().toLowerCase();
+export function networkList(directory,query,scope,saved){
+ const q=fold(query);
+ return directory.filter(n=>(scope==='world'||n.country==='CA')&&fold([n.city,n.name,n.country,n.id].join(' ')).includes(q))
+   .sort((a,b)=>Number(saved.has(b.id))-Number(saved.has(a.id))||a.city.localeCompare(b.city));
+}
+export function readings(row,at,stale=60){
+ if(ageMinutes(row,at)>stale)return ['stale','stale'];
+ return [1,2].map(i=>row[i+3]===false?'paused':row[i]??'unknown');
+}
+export function matchingRows(archive,capture,query='',filter='all',stale=60,sort='name'){
+ const q=fold(query),name=r=>archive.stations[r[0]].name;
+ const values=new Map();
+ const rows=capture.rows.filter(r=>{
+   if(!fold(name(r)+' '+r[0]).includes(q))return false;
+   const counts=readings(r,capture.capturedAt,stale);
+   values.set(r,counts);
+   const [b,d]=counts;
+   return ({empty:b===0,full:d===0,bikes:b>0,docks:d>0,paused:r[4]===false||r[5]===false,stale:b==='stale'})[filter]??true;
+ });
+ const score=r=>{const n=values.get(r)[sort==='bikes'?0:1];return typeof n==='number'?n:-1;};
+ return rows.sort((a,b)=>(sort==='name'?0:score(b)-score(a))||name(a).localeCompare(name(b), 'en-CA',{numeric:true}));
+}
 export function heatmap(archive,station,metric='bikes',zone=archive.network.timezone,stale=60){const cells=Array.from({length:168},()=>({samples:0,zero:0,total:0}));const seen=new Set();const formatter=new Intl.DateTimeFormat('en-US',{timeZone:timezone(zone),weekday:'short',hour:'2-digit',hourCycle:'h23'});let excluded=0;
  for(const c of archive.captures)for(const r of c.rows){if(r[0]!==station)continue;const key=r[0]+'|'+r[3];if(seen.has(key))continue;const index=metric==='docks'?2:1,enabled=metric==='docks'?5:4;if(r[index]===null||r[enabled]===false||ageMinutes(r,c.capturedAt)>stale){excluded++;continue;}seen.add(key);const parts=Object.fromEntries(formatter.formatToParts(new Date(r[3])).map(p=>[p.type,p.value]));const cell=cells[DAYS.indexOf(parts.weekday)*24+Number(parts.hour)];if(!cell)continue;cell.samples++;cell.total+=r[index];if(r[index]===0)cell.zero++;}
  return {cells,excluded,samples:cells.reduce((n,c)=>n+c.samples,0),observedCells:cells.filter(c=>c.samples).length};}

@@ -97,8 +97,16 @@ def city_guide(stage, base, name, path, setting, archive, stale_minutes):
     for capture in reversed(captures[-6:]):
         bikes_now, docks_now = summary(capture, stale_minutes)
         body += f'<tr><th scope="row">{local_time(capture["capturedAt"], zone)}</th><td>{bikes_now}</td><td>{docks_now}</td></tr>'
-    body += ('</tbody></table><h2>Find a station</h2><p>Open a letter, then choose a station to see its own weekday and hour history.</p>'
-             + station_table(archive, setting, latest, stale_minutes))
+    body += """</tbody></table><h2>Find a station</h2>
+<p>Choose a station to open its saved readings by weekday and hour.</p>
+<div id="city-finder" hidden><div class="city-fields">
+<label>Station or street<input id="city-search" type="search" placeholder="Type part of the name"></label>
+<label>Sort stations<select id="city-order"><option value="name">Station name</option>
+<option value="bikes">Most bikes</option><option value="spaces">Most return spaces</option></select></label></div>
+<p id="city-count" role="status"></p><div class="pager"><button id="city-prev">Previous</button><button id="city-next">Next</button></div>
+<table id="city-table"><thead><tr><th>Station</th><th>Bikes</th><th>Return spaces</th></tr></thead><tbody id="city-rows"></tbody></table></div>
+<script type="module" src="../../city-stations.mjs"></script>"""
+    body += '<div id="station-index">' + station_table(archive, setting, latest, stale_minutes) + '</div>'
     sources = [link(archive['source'], 'CityBikes station data')]
     if setting.get('operator'):
         sources.append(link(setting['operator'], label.split(' · ')[-1]))
@@ -138,7 +146,7 @@ def build_cities(stage, tool):
         shortcuts.append(link(path, name))
     page(stage, base, 'cities/', 'Canadian bike-share station guides', 'Choose a city to find a bike or a return space and inspect saved station observations.',
          '<p class="lead">Choose a city to check bikes and return spaces, then open a station to explore its saved history.</p>'
-         f'<ul class="cities">{"".join(entries)}</ul><p>{link("../#main", "Look up another network in the CityBikes directory")}</p>')
+         f'<ul class="cities">{"".join(entries)}</ul><p>{link("../#main", "Search the Canadian network directory")}</p>')
     xml = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for path in paths:
         ET.SubElement(ET.SubElement(xml, 'url'), 'loc').text = base + path
