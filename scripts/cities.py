@@ -48,7 +48,7 @@ def page(stage, base, path, title, description, body):
     (target / 'index.html').write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · Dock Diary</title><meta name="description" content="{escape(description, quote=True)}">
-<link rel="canonical" href="{escape(base + path)}"><link rel="stylesheet" href="{href}style.css"></head>
+<link rel="canonical" href="{escape(base + path)}"><link rel="icon" type="image/svg+xml" href="{href}favicon.svg"><link rel="stylesheet" href="{href}style.css"></head>
 <body><a class="skip" href="#main">Skip to station guide</a><header><a class="brand" href="{href}">Dock Diary</a><nav><a href="{href}cities/">All cities</a><a href="https://coolcode.ca/">CoolCode</a></nav></header>
 <main id="main" class="city-page"><h1>{escape(title)}</h1>{body}</main></body></html>''', encoding='utf-8')
 

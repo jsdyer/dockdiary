@@ -42,3 +42,21 @@
  .city-page table{font-size:.85rem}
  .city-page td,.city-page th{padding:.5rem .2rem}
 }
+
+
+/* Keep the tool symbol beside its name and leave room for the controls. */
+header .brand::before {
+  content: "";
+  display: inline-block;
+  width: 2.15rem;
+  height: 2.15rem;
+  margin-right: .55rem;
+  vertical-align: middle;
+  background: url("./favicon.svg") center / contain no-repeat;
+}
+:root { --navy:#10344b; --blue:#15647b; --paper:#f5f9f8; --pale:#dcefee; }
+header { height:auto; min-height:0; padding-block:.65rem; flex-wrap:wrap; gap:.45rem 1rem; }
+header nav { flex-wrap:wrap; gap:.35rem 1rem; }
+.hero { padding-block:1.3rem; gap:1rem; }
+.hero h1 { font-size:clamp(2rem,4.2vw,3.65rem); }
+.hero h1 em { color:#ffbd62; }
