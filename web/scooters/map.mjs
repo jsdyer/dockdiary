@@ -7,7 +7,8 @@ const chosen = new URLSearchParams(location.search).get('city');
 if ([...city.options].some(o=>o.value===chosen)) city.value=chosen;
 const centre = {halifax:[44.65,-63.58],calgary:[51.05,-114.07],edmonton:[53.54,-113.49],
   hamilton:[43.25,-79.87],leduc:[53.26,-113.55],ottawa:[45.42,-75.7],saskatoon:[52.13,-106.67],vaughan:[43.8,-79.54]};
-const map = L.map('map',{scrollWheelZoom:false,preferCanvas:true}).setView(centre[city.value],12);
+const map = L.map('map',{zoomControl:false,scrollWheelZoom:false,preferCanvas:true}).setView(centre[city.value],12);
+L.control.zoom({position:'bottomleft'}).addTo(map);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
   maxZoom:19,referrerPolicy:'origin',attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).on('tileerror',()=>{$('tile-error').hidden=false;}).addTo(map);
@@ -37,7 +38,11 @@ function layerFor(r) {
     style:{color:r.colour,weight:2,fillOpacity:.09}
   }) : L.circleMarker([r.lat,r.lon],{radius:r.kind==='park'?5:8,color:'#fff',weight:1.3,
     fillColor:r.kind==='park'?'#1557ad':'#c74805',fillOpacity:.95});
-  return layer.bindPopup(()=>popup(r));
+  // Leave room for zoom controls and attribution on a narrow map.
+  return layer.bindPopup(()=>popup(r),{
+    maxWidth:Math.min(300,Math.max(130,map.getSize().x-80)),
+    autoPanPaddingTopLeft:[8,10],autoPanPaddingBottomRight:[8,94]
+  });
 }
 function fit() {
   const bounds=layers.getBounds();

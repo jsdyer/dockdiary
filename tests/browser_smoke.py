@@ -113,6 +113,12 @@ def main():
     assert 'Could not read' in page.inner_text('#feeds')
     page.fill('#search','Morris');page.locator('#results button').first.click()
     assert 'Morris' in page.inner_text('.leaflet-popup-content')
+    page.wait_for_function("""() => {
+      const box=document.querySelector('.leaflet-popup-content').getBoundingClientRect();
+      const controls=document.querySelector('.leaflet-control-zoom').getBoundingClientRect();
+      const map=document.querySelector('#map').getBoundingClientRect();
+      return box.top>=map.top && box.bottom<controls.top && box.left>=map.left && box.right<=map.right;
+    }""")
     page.select_option('#city','calgary')
     page.locator('#feeds li').first.wait_for()
     page.select_option('#kind','ride')
