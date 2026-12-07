@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Bird scooter parking, riding zones and availability in Canada · Dock Diary</title>
+<meta name="description" content="Explore Bird scooter parking in Halifax, Ottawa and Vaughan. Check riding zones and the latest vehicle listings in eight Canadian cities.">
+<link rel="canonical" href="https://coolcode.ca/dockdiary/scooters/">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../leaflet/leaflet.css">
+<link rel="stylesheet" href="./map.css">
+<script defer src="../leaflet/leaflet.js"></script>
+<script type="module" src="./map.mjs"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the map</a>
+<header><a class="brand" href="../">Dock Diary</a><nav><a href="../cities/">Bike stations</a><a href="#sources">Sources</a><a href="https://github.com/jsdyer/dockdiary/tree/main/web/scooters">Source code</a></nav></header>
+<main id="main">
+<p class="eyebrow">BIRD CANADA · EIGHT CITY FEEDS</p>
+<h1>Where can I park a scooter?</h1>
+<p>Try a street in Halifax, Ottawa or Vaughan. Select a parking point or shaded zone for details. Bird can publish zones even when it lists no vehicles. Check the <a href="https://bird.co/ride/">Bird app</a> before you ride or end a trip.</p>
+<noscript>This map needs JavaScript. You can also open <a href="https://mds.bird.co/gbfs/v2/public/halifax/gbfs.json">Bird’s Halifax feeds</a>.</noscript>
+<div class="bar">
+ <label>City<select id="city"><option value="halifax">Halifax, NS</option><option value="calgary">Calgary, AB</option><option value="edmonton">Edmonton, AB</option><option value="hamilton">Hamilton, ON</option><option value="leduc">Leduc, AB</option><option value="ottawa">Ottawa, ON</option><option value="saskatoon">Saskatoon, SK</option><option value="vaughan">Vaughan, ON</option></select></label>
+ <button id="refresh">Check Bird again</button><button id="extent">Show whole city</button>
+</div>
+<div id="summary" role="status">Checking Bird’s public feeds…</div>
+<div class="layout">
+ <section class="chart" aria-label="City map">
+  <div id="map" aria-label="Bird parking, vehicles and published zones" tabindex="0"></div>
+  <p class="key"><span>🔵 Parking</span> <span>🟠 Vehicle</span> <span class="yes">Start / end allowed</span> <span class="no">Restricted</span> <span class="mixed">Other rules</span></p>
+  <p id="tile-error" hidden>Some street tiles could not load. Bird’s data and the list still work independently.</p>
+  <p>Zones can overlap. Unshaded streets have no rule shown here. Blue points can be virtual parking areas. A point alone tells you nothing about available scooters or return space.</p>
+ </section>
+ <section class="side" aria-label="Find a place">
+  <label for="kind">Show in the list and on the map</label>
+  <select id="kind"><option value="all">All points and zones</option><option value="park">Parking</option><option value="ride">Listed vehicles</option><option value="zone">Zones</option></select>
+  <label for="search">Search names and details</label>
+  <input type="search" id="search" placeholder="Try Morris in Halifax">
+  <p id="count" role="status"></p><div id="results"></div><button id="more" hidden>Show more</button>
+ </section>
+</div>
+<section id="sources">
+<h2>What Bird reported</h2>
+<p id="checked"></p><ul id="feeds"></ul>
+<p>These are Bird’s public <a id="raw" href="https://mds.bird.co/gbfs/v2/public/halifax/gbfs.json">GBFS feeds</a>. Each has its own update time. A city listing can outlast the riding season. An empty or undated vehicle feed leaves availability uncertain.</p>
+<p>We show unreserved, enabled vehicle listings with coordinates from a feed updated within 15 minutes. We also exclude vehicles with an older individual report when dated. The parking details show Bird’s separate station counts when recent. A vehicle might appear in both feeds, so we never add them together. Counts can change before you arrive.</p>
+<p>Zone colours summarize Bird’s start and end rule. Select a zone for through travel and parking requirements. Always check current signs and the app. This independent map cannot authorize a ride.</p>
+<p>Your browser asks Bird for the selected city and OpenStreetMap for the visible map tiles. Both receive ordinary connection details. Street searches stay in this tab. Dock Diary keeps no scooter history. <a href="../leaflet/LICENSE.txt">Leaflet licence</a> · <a href="https://coolcode.ca/report/?tool=dockdiary">Report an issue</a></p>
+</section></main>
+<footer><a href="https://coolcode.ca/">CoolCode.ca</a><a href="../">Back to the station diary</a></footer></body></html>

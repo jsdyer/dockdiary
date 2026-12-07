@@ -56,6 +56,8 @@ class BuildTests(unittest.TestCase):
         config = json.loads((dist / "config.json").read_text())
         index = json.loads((dist / "data/index.json").read_text())
         locs = {loc.text for loc in ET.parse(dist / "sitemap.xml").iterfind(".//{*}loc")}
+        self.assertIn('https://coolcode.ca/dockdiary/scooters/', locs)
+        self.assertTrue((dist / 'scooters/index.html').is_file())
         for item in index["networks"]:
             network = next(n for n in config["trackedNetworks"] if n["id"] == item["id"])
             path = f'cities/{network["slug"]}/'

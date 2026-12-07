@@ -1,0 +1,22 @@
+main#main {max-width:76rem;margin:auto;padding:clamp(1rem,3vw,2.5rem);display:block}
+#main h1 {font-size:clamp(2.2rem,4vw,4rem);margin:.3rem 0 .8rem}
+#main p {max-width:80ch}
+.bar,.key {display:flex;flex-wrap:wrap;align-items:end;gap:.6rem;margin:1rem 0}
+.bar label {width:min(100%,19rem);margin:0}
+#summary {padding:.75rem 1rem;background:#112c47;color:white;border-radius:.4rem;font-weight:600}
+.layout {display:grid;grid-template-columns:minmax(0,2fr) minmax(16rem,1fr);gap:1.2rem;margin-top:1rem}
+#map {height:clamp(22rem,54vh,36rem);isolation:isolate;border:1px solid #a9bbc7;border-radius:.4rem}
+#map a {color:#104981}
+#map .leaflet-popup-content {font:1rem/1.5 system-ui;overflow-wrap:anywhere}
+#map .leaflet-popup-content strong {display:block}
+.key,.chart p,#count {font-size:.9rem;color:#334c63}
+.key span {border-bottom:4px solid transparent}
+.key .yes {border-color:#168572}.key .no {border-color:#ad3a56}.key .mixed {border-color:#6f53a6}
+.side {min-width:0;background:white;border:1px solid var(--line);border-radius:.4rem;padding:1rem}
+.side label:not(:first-child),#count {margin-top:.65rem}
+#results {max-height:23rem;overflow:auto;margin-block:.45rem}
+#results button {display:block;text-align:left;width:100%;border:0;border-top:1px solid var(--line);padding:.55rem .3rem;overflow-wrap:anywhere}
+#results small {display:block;font-weight:400;color:#40566a}
+#sources {margin-top:2rem;border-top:1px solid var(--line);padding-top:1.5rem}
+#sources p {margin-block:.8rem}
+@media(max-width:740px){.layout {grid-template-columns:1fr}#map {height:21rem}.bar label {width:100%}.bar button {padding:.5rem}.key {margin:.45rem 0;gap:.35rem}.side {display:flex;flex-direction:column}.side [hidden]{display:none}}

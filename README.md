@@ -4,7 +4,16 @@ A bike-share station explorer and sampled-availability diary, with retained capt
 
 <!-- coolcode:guide -->
 Start with a Canadian city guide. Search a street or sort by most bikes or return spaces. The diary shows six stations per page. Choose one, then select a six-hour period or all 24 hours to inspect samples. Hamilton’s saved history starts December 4, 2026. Choose a saved city to see the latest local check, how many reporting stations had a bike or return space, and when the retained window began. Each station links to its interactive weekday/hour history. Toronto and Montréal began with an actual capture on November 28, 2026. A saved reading is a sample and cannot establish how long a station stayed empty. For a current check, choose Fetch current availability. Download a diary to keep manual lookups.
+Try Morris Street in the Halifax Bird scooter map. Parking, riding zones and current listings are separate. The eight Bird city feeds have no saved vehicle history here.
 <!-- /coolcode:guide -->
+
+## Bird scooters
+
+[Explore the map](https://coolcode.ca/dockdiary/scooters/?city=halifax). Opening the map, choosing a city or checking again requests five public Bird GBFS v2 feeds directly in the browser. Each source has its own timestamp and failure state. OpenStreetMap receives regular map tile requests for the visible area. The street filter stays local. No API keys, geolocation, collector changes, trip inference or archived Bird data. Consult Bird for reuse terms. Its advertised licence PDF was unavailable at review.
+
+The 15-minute display window applies to both the vehicle feed and any supplied vehicle time. Station counts require fresh feed and station times and an installed station. Their rental and return flags apply separately. A parking point can be virtual. Missing or empty vehicle feeds cannot establish citywide availability. Zone colours summarize the published start/end flag. Check signs and the app for current rules, exceptions and service. City feeds may remain online outside the season.
+
+To add a city, verify the five endpoints and browser access against Bird's discovery document, then add the select option and the fallback centre in web/scooters. Update coverage text, tags and tests. Leaflet 1.9.4 is served locally from its npm distribution for accessible pan and zoom alongside the searchable list. Its BSD licence is in web/leaflet/LICENSE.txt. No marker image plugin is used.
 
 ## Use it
 

@@ -49,7 +49,7 @@ def page(stage, base, path, title, description, body):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · Dock Diary</title><meta name="description" content="{escape(description, quote=True)}">
 <link rel="canonical" href="{escape(base + path)}"><link rel="icon" type="image/svg+xml" href="{href}favicon.svg"><link rel="stylesheet" href="{href}style.css"></head>
-<body><a class="skip" href="#main">Skip to station guide</a><header><a class="brand" href="{href}">Dock Diary</a><nav><a href="{href}cities/">All cities</a><a href="https://coolcode.ca/">CoolCode</a></nav></header>
+<body><a class="skip" href="#main">Skip to station guide</a><header><a class="brand" href="{href}">Dock Diary</a><nav><a href="{href}cities/">All cities</a><a href="{href}scooters/">Bird scooters</a><a href="https://coolcode.ca/">CoolCode</a></nav></header>
 <main id="main" class="city-page"><h1>{escape(title)}</h1>{body}</main></body></html>''', encoding='utf-8')
 
 
@@ -92,6 +92,8 @@ def city_guide(stage, base, name, path, setting, archive, stale_minutes):
         first = local_time(captures[0]['capturedAt'], zone)
         body += f'<p>{len(captures):,} captures in the retained window, from {escape(first)} to {escape(date)}. '
         body += 'Checks can be missed. A station can change between checks.</p>'
+    if name == 'Hamilton':
+        body += '<p><a href="../../scooters/?city=hamilton">Explore Bird scooter zones in Hamilton</a></p>'
     body += ('<table><thead><tr><th>Captured locally</th><th>Stations with bikes</th>'
              '<th>Stations with spaces</th></tr></thead><tbody>')
     for capture in reversed(captures[-6:]):
@@ -135,7 +137,7 @@ def build_cities(stage, tool):
         cities.append((slug, name, setting.get('province', ''), len(archive['captures'][-1]['rows']),
                        local_time(archive['captures'][-1]['capturedAt'], ZoneInfo(setting['timezone']))))
     cities.sort(key=lambda item: item[1])
-    paths = ['cities/']
+    paths = ['cities/', 'scooters/']
     entries = []
     shortcuts = []
     for slug, name, province, stations, date in cities:

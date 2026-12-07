@@ -94,6 +94,33 @@ def main():
     linked_name=station_link.inner_text()
     station_link.click();page.wait_for_function("text=>document.querySelector('#station-name').textContent.trim()===text.trim()",arg=linked_name)
     assert page.locator('#network').input_value()=='bixi-toronto'
+    # Deterministic Bird responses, including an empty undated feed and partial outage.
+    import time
+    def bird(route):
+     key=route.request.url.split('/')[-1].split('.')[0]
+     if key=='station_status':
+      route.fulfill(status=503,headers={'Access-Control-Allow-Origin':'*'},body='offline');return
+     rides=[] if '/halifax/' in route.request.url else [dict(lat=51.05,lon=-114.07,is_reserved=False,is_disabled=False,vehicle_type_id='s')]
+     payload=dict(station_information=dict(stations=[dict(lat=44.64,lon=-63.57,name='Morris Street',station_id='p')]),
+                  geofencing_zones=dict(geofencing_zones=dict(features=[])),vehicle_types=dict(vehicle_types=[dict(vehicle_type_id='s',form_factor='scooter')]),
+                  free_bike_status=dict(bikes=rides))[key]
+     route.fulfill(headers={'Access-Control-Allow-Origin':'*'},json=dict(last_updated=0 if key=='free_bike_status' and not rides else int(time.time()),data=payload))
+    page.route('https://mds.bird.co/**',bird)
+    page.route('https://tile.openstreetmap.org/**',lambda route:route.abort())
+    page.locator('a[href="./scooters/"]').click()
+    page.locator('#feeds li').first.wait_for()
+    assert 'unknown' in page.inner_text('#summary')
+    assert 'Could not read' in page.inner_text('#feeds')
+    page.fill('#search','Morris');page.locator('#results button').first.click()
+    assert 'Morris' in page.inner_text('.leaflet-popup-content')
+    page.select_option('#city','calgary')
+    page.locator('#feeds li').first.wait_for()
+    page.select_option('#kind','ride')
+    assert 'Scooter' in page.inner_text('#results')
+    assert 'city=calgary' in page.url
+    for width in [1440,390,320]:
+     page.set_viewport_size({'width':width,'height':844})
+     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
     assert not errors,errors;browser.close()
    print('Browser checks passed: real capture, directory, filters, history, CSV, failure retention and mobile layout')
   finally:server.shutdown()

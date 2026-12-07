@@ -1,7 +1,7 @@
 {
   "id": "dockdiary",
   "title": "Dock Diary",
-  "description": "Find bike-share stations in Vancouver, Toronto, Montréal and Hamilton. Sort by bikes or return spaces and explore a station’s saved history by local hour.",
+  "description": "Find bikes and return spaces at Canadian stations. Explore hourly station history or check Bird scooter parking, zones and vehicle listings in eight cities.",
   "category": "places",
   "tags": [
     "bike share",
@@ -13,7 +13,18 @@
     "Toronto",
     "Montréal",
     "Hamilton",
-    "Canada"
+    "Canada",
+    "Bird Canada",
+    "scooters",
+    "e-scooter parking",
+    "GBFS",
+    "Halifax",
+    "Ottawa",
+    "Vaughan",
+    "Edmonton",
+    "Calgary",
+    "Saskatoon",
+    "Leduc"
   ],
   "icon": "bike",
   "url": "/dockdiary/",
@@ -22,7 +33,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "CityBikes readings for four Canadian networks, with optional manual lookups for other cities.",
+    "detail": "Hourly CityBikes readings in Vancouver, Toronto, Montréal and Hamilton. The scooter map reads Bird’s public feeds on demand.",
     "cadence": "Hourly"
   },
   "result_directory": {
