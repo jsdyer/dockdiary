@@ -26,6 +26,47 @@ def main():
     assert int(page.locator('#station-count').inner_text().replace(',',''))>0
     assert page.input_value('#scope')=='canada'
     assert 4<=page.locator('#network option').count()<100
+    # The three closest available stations match the same snapshot and group size.
+    assert page.locator('#saved button').count()==4
+    assert page.locator('#saved [aria-pressed=true]').inner_text()=='Vancouver'
+    assert 'saved check' in page.inner_text('#capture-info')
+    assert page.locator('#strip button').count()>0
+    page.click('#pick-return')
+    page.select_option('#party','2')
+    assert page.locator('#pick-return').get_attribute('aria-pressed')=='true'
+    link=page.locator('#copy-station').evaluate('a=>a.href')
+    assert 'need=docks' in link and 'count=2' in link
+    home=page.inner_text('#station-name')
+    page.goto(link)
+    page.wait_for_function("name=>document.querySelector('#station-name').textContent===name",arg=home)
+    assert page.input_value('#party')=='2'
+    assert page.locator('#pick-return').get_attribute('aria-pressed')=='true'
+    choices=page.locator('#near-list .alternative')
+    assert choices.count()<=3
+    assert page.locator('#marks g').count()==choices.count()
+    if choices.count():
+     assert all(int(text.split()[0])>=2 for text in page.locator('.alternative .value').all_inner_texts())
+     other=choices.first.locator('strong').text_content()
+     choices.first.click()
+     assert page.locator('#station-name').text_content()==other
+     page.click('#return-to')
+     assert page.inner_text('#station-name')==home
+    if page.locator('#capture option').count()>1:
+     latest=page.input_value('#capture')
+     page.click('#earlier')
+     assert latest!=page.input_value('#capture')
+     assert 'at=' in page.locator('#copy-station').get_attribute('href')
+     page.click('#latest')
+     assert latest==page.input_value('#capture')
+     if page.locator('#strip button').count()>1:
+      page.locator('#strip button').first.click()
+      page.click('#go-check')
+      assert latest!=page.input_value('#capture')
+      page.click('#latest')
+    page.click('[data-network="sobi-hamilton"]')
+    page.wait_for_function("document.querySelector('#location').textContent.includes('Hamilton')")
+    page.click('[data-network="mobibikes"]')
+    page.wait_for_function("document.querySelector('#location').textContent.includes('Vancouver')")
     page.select_option('#scope','world')
     assert page.locator('#network option').count()>100
     page.select_option('#scope','canada')
@@ -66,7 +107,16 @@ def main():
     for width in [1440,1024,820,390,320]:
      page.set_viewport_size({'width':width,'height':844})
      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
-     assert page.locator('.station-result').evaluate_all('rows=>rows.every((r,i)=>r.scrollHeight<=r.clientHeight+1 && (!i || rows[i-1].getBoundingClientRect().bottom<=r.getBoundingClientRect().top))'),width
+     # On tablets the station list has two columns. Compare every pair of
+     # bounding boxes in both directions to catch actual overlaps.
+     assert page.locator('.station-result').evaluate_all("""rows=>rows.every((r,i)=>{
+       const box=r.getBoundingClientRect();
+       return r.scrollHeight<=r.clientHeight+1 && r.scrollWidth<=r.clientWidth+1 &&
+         rows.slice(0,i).every(other=>{
+           const a=other.getBoundingClientRect();
+           return a.bottom<=box.top || a.top>=box.bottom || a.right<=box.left || a.left>=box.right;
+         });
+     })"""),width
      assert page.locator('.heatmap-wrap').evaluate('e=>e.scrollWidth<=e.clientWidth'),width
     page.set_viewport_size({'width':1440,'height':1000})
     page.locator('.workspace').screenshot(path=str(screenshots/'desktop.png'))

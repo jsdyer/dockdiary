@@ -7,6 +7,16 @@ Start with a Canadian city guide. Search a street or sort by most bikes or retur
 Try Morris Street in the Halifax Bird scooter map. Parking, riding zones and current listings are separate. The eight Bird city feeds have no saved vehicle history here.
 <!-- /coolcode:guide -->
 
+## Find nearby stations
+
+Choose a saved city, find your starting station and select **Pick up** or **Return** for one to six riders. The selected check shows up to three other stations in the same network with enough bikes or return spaces. For example, [look for two return spaces near 10th & Cambie](https://coolcode.ca/dockdiary/?network=mobibikes&station=7a19c49f486d7c0c02b3685d7b240448&need=docks&count=2#station-name). Select a letter or a row to inspect an alternative. **Back to** returns to the preceding station.
+
+Distances use the haversine formula and the most recently saved station coordinates. The north-up diagram uses one distance scale and draws a line to a displaced label when points overlap. A street route may be longer or cross barriers. A station needs a usable reading for the chosen service at that check. Stations outside the text search still count. Coordinates are required and the selected station is excluded. No device location or map tiles are needed. Check the operator before riding.
+
+**Copy link** shares the network, station, pickup or return and rider count. The latest view opens the latest published check on each visit. Links to earlier checks add the capture time. When the rolling window moves past it, the page explains why it shows the latest check. Manual and imported checks stay in the tab and can be downloaded as JSON.
+
+The strip chart shows the latest 24 distinct observations through the selected check or fewer when only a short history is available. Select a bar to inspect its time and count. **Open this check** takes the entire diary back to that capture. Bar spacing represents observations, so equal spacing need not mean equal elapsed time. Change the history measurement to switch between bikes and return spaces. The weekday and hour table uses the entire retained window through that capture.
+
 ## Bird scooters
 
 [Explore the map](https://coolcode.ca/dockdiary/scooters/?city=halifax). Opening the map, choosing a city or checking again requests five public Bird GBFS v2 feeds directly in the browser. Each source has its own timestamp and failure state. OpenStreetMap receives regular map tile requests for the visible area. The street filter stays local. No API keys, geolocation, collector changes, trip inference or archived Bird data. Consult Bird for reuse terms. Its advertised licence PDF was unavailable at review.
@@ -21,7 +31,7 @@ To add a city, verify the five endpoints and browser access against Bird's disco
 
 1. Open [Dock Diary](https://coolcode.ca/dockdiary/). The saved Mobi capture loads immediately without contacting CityBikes.
 2. Search stations by name or ID. Filter for bikes or return spaces, empty, full, paused or stale readings. Sort by usable counts. Missing, paused and stale counts remain outside the available totals. Select any result to see its timestamp, counts and an OpenStreetMap link.
-3. Change **Dated capture** to inspect an earlier saved response. Its counts and freshness are calculated for that response; its history stops at that capture.
+3. Change the **saved check** to inspect an earlier saved response. Its counts and freshness are calculated for that response; its history stops at that capture.
 4. A station's heatmap groups source observations by the chosen IANA time zone. Click an hour to inspect its denominator. Asterisks identify cells below the configurable minimum sample count (three initially).
 5. The directory opens on Canada. Select **Worldwide** for the full directory. Choose another city and **Fetch current availability**. New queries are opt-in, one request per click with a 30-second cooldown. A failed lookup retains the previous visible result. Networks with only roaming vehicles and no stations are explicitly unsupported by this station diary.
 6. Open **Import or export data**. **Save diary JSON** downloads all captures held for the displayed network. **Export capture CSV** downloads the selected capture. **Import a diary** merges the same network's captures in tab memory; these never automatically enter the public repository. Imported files are capped at 30 MB and validated.
@@ -73,7 +83,7 @@ Collection is all-or-nothing for the configured set: unavailable/invalid sources
 
 The page loads its own saved JSON by default. A manual lookup sends only the selected network ID (plus ordinary connection information) to CityBikes. It does not request your device location. Station search, imported files and exports are processed locally without persistence. No API key, framework or runtime server is required. Shared CoolCode aggregate page metrics and the report link are added by the build.
 
-The app works from a project subpath, with relative assets. GitHub Pages serves `dist/`; no CNAME or Cloudflare service is required. UI source is in `web/`; pure transformations are in `web/model.mjs`; the standard-library collector is `scripts/collect.py`. `tests/browser_smoke.py` runs in CI, checking saved data, filtering, export, failure retention and mobile overflow.
+The app works from a project subpath, with relative assets. GitHub Pages serves `dist/`; no CNAME or Cloudflare service is required. UI source is in `web/`; pure transformations are in `web/model.mjs` and `web/nearby.mjs`; the standard-library collector is `scripts/collect.py`. `tests/browser_smoke.py` runs in CI, checking saved data, filtering, export, failure retention and mobile overflow.
 
 Related tools: [Trailglass](https://coolcode.ca/trailglass/) and [Road Pulse](https://coolcode.ca/roadpulse/).
 

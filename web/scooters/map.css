@@ -1,4 +1,4 @@
-main#main {max-width:76rem;margin:auto;padding:clamp(1rem,3vw,2.5rem);display:block}
+main#main {width:100%;max-width:76rem;margin:auto;padding:clamp(1rem,3vw,2.5rem);display:block}
 #main h1 {font-size:clamp(2.2rem,4vw,4rem);margin:.3rem 0 .8rem}
 #main p {max-width:80ch}
 .bar,.key {display:flex;flex-wrap:wrap;align-items:end;gap:.6rem;margin:1rem 0}
@@ -20,3 +20,9 @@ main#main {max-width:76rem;margin:auto;padding:clamp(1rem,3vw,2.5rem);display:bl
 #sources {margin-top:2rem;border-top:1px solid var(--line);padding-top:1.5rem}
 #sources p {margin-block:.8rem}
 @media(max-width:740px){.layout {grid-template-columns:1fr}#map {height:21rem}.bar label {width:100%}.bar button {padding:.5rem}.key {margin:.45rem 0;gap:.35rem}.side {display:flex;flex-direction:column}.side [hidden]{display:none}}
+#summary{background:var(--forest)}
+#map a{color:var(--forest)}
+#map{border-radius:1rem}
+.key span,#count{color:var(--muted)}
+.side{border-radius:1rem}
+#map .leaflet-popup-content{color:var(--ink);font-family:DM,system-ui,sans-serif}
