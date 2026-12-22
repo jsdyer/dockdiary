@@ -43,7 +43,8 @@ export function alternatives(archive,capture,row,stale,open) {
   const choices=nearby(archive,capture,row[0],need,count,stale);
   const here=readings(row,capture.capturedAt,stale)[need==='docks'?1:0];
   const summary=typeof here!=='number' ? 'Selected station · '+metric+' count '+here :
-    here>=count?'Enough here for '+count+(count===1?' rider':' riders') : 'Only '+phrase(here)+' here';
+    here>=count?'Enough here for '+count+(count===1?' rider':' riders') :
+    here===0?'No '+metric+'s here':'Only '+phrase(here)+' here';
   $('fit').textContent=summary;
   $('fit').classList.toggle('short',!(here>=count));
   $('near-list').replaceChildren();
