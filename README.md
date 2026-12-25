@@ -94,3 +94,9 @@ GitHub Actions schedules refreshes through [pages.yml](.github/workflows/pages.y
 
 The [CoolCode VPS watchdog](https://github.com/jsdyer/jsdyer.github.io/tree/main/services/refresh-watchdog) checks the central registry every five minutes. With GitHub App access, it can request an overdue run through GitHub Actions after a grace period. A dispatch alone does not confirm publication. Compare the [run history](https://github.com/jsdyer/dockdiary/actions) with the [published freshness data](https://coolcode.ca/dockdiary/data/index.json).
 <!-- /schedule-reliability -->
+
+## Browser download size
+
+Each city has its own browser copy. Repeated station identifiers share a dictionary. The count for each captured hour preserves the station list at that time. The complete public JSON keeps its address and is the fallback when streaming decompression or the smaller copy is unavailable. No new service is needed.
+
+Run `python3 scripts/build.py` to regenerate the browser copies. The build compares gzip sizes and warns if an optimized file exceeds 800,000 bytes. This is a project performance target. After building, run `node tests/check-downloads.mjs` to compare every decoded field with the original and exercise fallback responses.

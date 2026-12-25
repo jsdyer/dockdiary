@@ -98,6 +98,8 @@ def build(root=ROOT):
         index.write_text(page, encoding="utf-8")
         (stage / ".nojekyll").touch()
         add_tool_navigation(stage)
+        from browser_copy import publish
+        publish(stage)
         if output.exists():
             shutil.rmtree(output)
         shutil.copytree(stage, output)

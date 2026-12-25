@@ -1,3 +1,4 @@
+import {readSnapshot} from './compact.mjs';
 import {networkList,readings,DAYS,validateArchive,normalizeLive,mergeArchives,stats,status,matchingRows,heatmap,stationSeries,csv,timezone} from './model.mjs';
 import {needFrom,elapsed} from './nearby.mjs';
 import {alternatives,share,recent} from './panel.mjs';
@@ -221,7 +222,7 @@ async function choose(){
  }
  say('Loading '+saved.label+' · '+saved.captures.toLocaleString()+' saved checks…');
  try {
-   const data=validateArchive(await json('./data/'+saved.file));
+   const data=validateArchive(await readSnapshot('./data/'+saved.file, {signal:AbortSignal.timeout(180000)}));
    if(request!==token)return;
    for(const entry of data.captures)publicChecks.add(entry);
    archives.set(id,data);
