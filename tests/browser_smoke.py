@@ -21,6 +21,34 @@ def main():
    with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'));page=browser.new_page(viewport={'width':1440,'height':1000});errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
     page.route('**/assets/tool-metrics.js',lambda route:route.fulfill(status=200,body=''))
+    page.set_viewport_size({'width':320,'height':800})
+    origin=f'http://127.0.0.1:{server.server_port}/dockdiary/'
+    page.goto(origin)
+    page.wait_for_selector('#day-bars .paired')
+    assert page.locator('#day-bars b').all_text_contents()==['3','18','12','3']
+    rect=page.locator('#day-bars').bounding_box()
+    assert rect['y']+rect['height']<610
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.select_option('#day-type','1')
+    assert page.locator('#day-bars b').all_text_contents()==['25','10','6','15']
+    page.select_option('#day-city','bay-and-yonge')
+    page.select_option('#day-type','0')
+    assert page.locator('#day-bars b').all_text_contents()==['48','1','37','9']
+    page.select_option('#day-from','18')
+    assert page.input_value('#day-to')=='19'
+    page.click('#day-next')
+    assert page.input_value('#day-to')=='20'
+    page.goto(origin+page.get_attribute('#day-share','href'))
+    page.wait_for_selector('#day-bars .paired')
+    assert page.input_value('#day-city')=='bay-and-yonge'
+    assert page.input_value('#day-to')=='20'
+    page.select_option('#day-city','garnier')
+    assert page.locator('#day-bars b').all_text_contents()==['0','17','6','6']
+    page.click('#day-next')
+    assert page.input_value('#day-from')=='0' and page.input_value('#day-to')=='1'
+    page.select_option('#day-city','hunter-go')
+    assert 'Hunter GO Centre' in page.inner_text('#day-bars')
+    page.set_viewport_size({'width':1440,'height':1000})
     page.goto(f'http://127.0.0.1:{server.server_port}/dockdiary/')
     page.locator('.station-result').first.wait_for()
     assert int(page.locator('#station-count').inner_text().replace(',',''))>0

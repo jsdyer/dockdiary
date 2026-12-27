@@ -8,9 +8,10 @@
   <link rel="canonical" href="https://coolcode.ca/{{TOOL_ID}}/">
   <title>Canadian Bike Share Stations and Bird Scooter Maps · CoolCode</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=day">
   <link rel="preload" href="./ride.webp" as="image">
   {{VISIT_COUNTER}}
+  <script type="module" src="./day.mjs"></script>
   <script type="module" src="./app.mjs?v=ride"></script>
   <meta name="application-name" content="{{TITLE}}">
 </head>
@@ -26,13 +27,38 @@
     <div class="intro">
       <p class="eyebrow">Canadian bike share</p>
       <h1>Dock Diary</h1>
-      <p class="lede">Find a bike or a place to return one. Check nearby stations and see when bikes run out.</p>
       <nav aria-label="Explore">
         <a href="#finder" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Find a station</a>
         <a href="./scooters/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h7l3 12M4 12h5M4 18h9l4-9"/><circle cx="4" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/></svg>Bird scooter map →</a>
       </nav>
     </div>
     <div class="art" aria-hidden="true"></div>
+    <section id="replay" aria-labelledby="replay-heading">
+      <div class="day-head">
+        <h2 id="replay-heading">Where were the bikes?</h2>
+        <select aria-label="Saved day and city" id="day-city" hidden></select>
+      </div>
+      <div id="day-fallback">{{DAY_SUMMARY}}</div>
+      <div id="day-choices" hidden>
+        <div class="day-controls">
+          <select id="day-type" aria-label="Availability measure"><option value="0">Bikes</option><option value="1">Spaces</option></select>
+          <select id="day-from" aria-label="Earlier check, local time"></select>
+          <span aria-hidden="true">→</span>
+          <select id="day-to" aria-label="Later check, local time"></select>
+        </div>
+        <div id="day-bars" aria-live="polite"></div>
+        <div class="day-foot">
+          <button id="day-next" type="button">Next check →</button>
+          <a id="day-share">Link to this replay</a>
+        </div>
+      </div>
+      <p class="day-source"><a href="https://citybik.es/">CityBikes</a> · Local checks. Changes can include staff moving bikes.</p>
+      <details id="day-more" hidden>
+        <summary>Check the readings</summary>
+        <div id="day-evidence"></div>
+      </details>
+      <script type="application/json" id="days">{{REPLAYS}}</script>
+    </section>
   </div>
 </section>
 

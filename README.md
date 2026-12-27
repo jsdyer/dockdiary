@@ -3,9 +3,23 @@
 A bike-share station explorer and sampled-availability diary, with retained captures for Vancouver’s Mobi, Bike Share Toronto, BIXI Montréal and Hamilton’s SoBi. The public app reads retained hourly captures, searches the full CityBikes directory, supports a manual current lookup for any station-based network, and compares station observations by local weekday/hour. No account or API key is needed.
 
 <!-- coolcode:guide -->
+At Vancouver’s Second Beach on Christmas Day 2026, the north station showed 3 available bikes and the south 12. By the afternoon the north showed 18 and the south 3. Change either time, switch to return spaces or replay a different city. These are saved checks. The counts cannot identify individual trips.
+
 Start with a Canadian city guide. Search a street or sort by most bikes or return spaces. The diary shows six stations per page. Choose one, then select a six-hour period or all 24 hours to inspect samples. Hamilton’s saved history starts December 4, 2026. Choose a saved city to see the latest local check, how many reporting stations had a bike or return space, and when the retained window began. Each station links to its interactive weekday/hour history. Toronto and Montréal began with an actual capture on November 28, 2026. A saved reading is a sample and cannot establish how long a station stayed empty. For a current check, choose Fetch current availability. Download a diary to keep manual lookups.
 Try Morris Street in the Halifax Bird scooter map. Parking, riding zones and current listings are separate. The eight Bird city feeds have no saved vehicle history here.
 <!-- /coolcode:guide -->
+
+## Two stations on one day
+
+[Compare the two ends of Second Beach](https://coolcode.ca/dockdiary/?day=second-beach&from=10&to=15&show=bikes#replay). The two columns show earlier and later captures in the city’s local time. Both use a scale from zero to the largest usable reading of that kind at either station that day. A pause, stale count or unknown value stays labelled. A switch in counts does not tell us whether riders or staff moved the bikes. Open **Check the readings** for all the selected source rows, observation times, the original network file and links to the latest diary.
+
+These paired CityBikes snapshots stay separate from the hourly rolling files. To add another saved day, choose an existing commit before its observations roll off. From the repository root run the command below with a new slug, the full revision, network, local date and station IDs. The script refuses to overwrite an existing day.
+
+```sh
+python3 scripts/preserve_day.py 981ef70b0759acf9029a7323a2cbf21850b0493b mobibikes 2026-12-25 f4aeec99b6318b1a83743b49db6ee4ca 9aa325529164ec68b4d96c4f1c4fc7c1 second-beach-copy
+```
+
+Append a record in `web/days/index.json` with the matching ID, city, location, two short literal excerpts of the station names and zero-based indices for the earlier and later checks. Check the local date, clock offset, service flags and labels against the original capture. Never change the meaning of a published ID. Run the build and browser checks below and commit both files together. The first entry opens on a fresh visit. Changing the saved example never makes a live request or replaces the working diary. The finder and the existing city and station links still use the rolling data.
 
 ## Find nearby stations
 

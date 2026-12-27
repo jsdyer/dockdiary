@@ -1,0 +1,6 @@
+[
+  {"id":"second-beach","city":"Vancouver","location":"Stanley Park","from":10,"to":15,"labels":["Second Beach North","Second Beach South"]},
+  {"id":"bay-and-yonge","city":"Toronto","location":"Downtown","from":8,"to":16,"labels":["Temperance St","Hockey Hall of Fame"]},
+  {"id":"garnier","city":"Montréal","location":"Garnier and Molson","from":23,"to":24,"labels":["Garnier / du Mont-Royal","Molson / William-Tremblay"]},
+  {"id":"hunter-go","city":"Hamilton","location":"Hunter GO and Main","from":8,"to":11,"labels":["Hunter GO Centre","Main at Dundurn"]}
+]

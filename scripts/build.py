@@ -2,6 +2,7 @@
 """Build a browser tool using Python's standard library; no network required."""
 from html import escape
 from cities import build_cities
+from paired import render_days
 import json
 from pathlib import Path
 import re
@@ -93,6 +94,7 @@ def build(root=ROOT):
             page = page.replace(placeholder, markup if on_coolcode else "")
         city_links = build_cities(stage, tool)
         page = page.replace("{{CITY_LINKS}}", city_links)
+        page = render_days(stage, page)
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")
