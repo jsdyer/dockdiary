@@ -32,7 +32,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn('&lt;img', page)
         self.assertNotIn('<img', page)
         self.assertNotIn('{{', page)
-        self.assertIn('href="./style.css?v=day"', page)
+        self.assertIn('href="./style.css?v=fares"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
 
@@ -66,6 +66,7 @@ class BuildTests(unittest.TestCase):
             self.assertIn(f'?network={network["id"]}&amp;station=', markup)
             self.assertIn("Stations with spaces", markup)
             self.assertIn(network["city"], markup)
+            self.assertEqual("?network=mobibikes#mobi-fares" in markup, network["id"] == "mobibikes")
 
     def test_city_summary_distinguishes_zero_unknown_stale_and_paused(self):
         at = "2026-11-28T10:00:00Z"

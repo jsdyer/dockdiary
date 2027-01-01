@@ -67,6 +67,7 @@ function show(archive){
  current=archive;capture=archive.captures.at(-1);prior=null;
  captureOptions();timezoneOptions(current.network.timezone);
  $('network-title').textContent=current.network.name;
+ $('fare-link').hidden=$('mobi-fares').hidden=current.network.id!=='mobibikes';
  $('location').textContent=[current.network.city||current.network.id,current.network.country].filter(Boolean).join(' · ');
  $('network-source').href='https://citybik.es/map/'+current.network.id;
  for(const button of $('saved').children)button.setAttribute('aria-pressed',String(button.dataset.network===current.network.id));
@@ -258,6 +259,7 @@ try {
   $('party').value=String(request.count);
   need(request.need);
   await choose();
+  if(location.hash==='#mobi-fares' && !$('mobi-fares').hidden)$('mobi-fares').scrollIntoView();
   const savedStation=query.get('station');
   if(current?.network.id===requested){
     const at=query.get('at');

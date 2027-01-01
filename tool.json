@@ -5,6 +5,8 @@
   "category": "places",
   "tags": [
     "bike share",
+    "Mobi",
+    "e-bike ride costs",
     "stations",
     "Vancouver",
     "mobility",
@@ -37,7 +39,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Hourly CityBikes readings in Vancouver, Toronto, Montréal and Hamilton. The scooter map reads Bird’s public feeds on demand.",
+    "detail": "Hourly CityBikes readings in four cities, Mobi’s Vancouver rates and Bird scooter feeds on demand.",
     "cadence": "Hourly"
   },
   "result_directory": {

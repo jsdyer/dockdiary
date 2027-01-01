@@ -8,11 +8,12 @@
   <link rel="canonical" href="https://coolcode.ca/{{TOOL_ID}}/">
   <title>Canadian Bike Share Stations and Bird Scooter Maps · CoolCode</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./style.css?v=day">
+  <link rel="stylesheet" href="./style.css?v=fares">
   <link rel="preload" href="./ride.webp" as="image">
   {{VISIT_COUNTER}}
   <script type="module" src="./day.mjs"></script>
-  <script type="module" src="./app.mjs?v=ride"></script>
+  <script type="module" src="./fares.mjs"></script>
+  <script type="module" src="./app.mjs?v=fares"></script>
   <meta name="application-name" content="{{TITLE}}">
 </head>
 <body class="diary" data-no-coolcode-discovery>
@@ -151,7 +152,7 @@
           <p id="station-status"></p>
         </div>
         <div class="dock-meter" id="dock-meter" aria-hidden="true"></div>
-        <div class="jump"><a href="#nearby">Nearby stations ↓</a><a href="#history">Station history ↓</a></div>
+        <div class="jump"><a href="#nearby">Nearby stations ↓</a><a href="#history">Station history ↓</a><a id="fare-link" href="#mobi-fares" hidden>Mobi ride costs ↓</a></div>
       </section>
       <section id="nearby" class="card" hidden>
         <div class="section-head">
@@ -237,6 +238,37 @@
           </table></div>
         </details>
       </section>
+    </div>
+  </section>
+
+  <section id="mobi-fares" tabindex="-1" class="card" aria-labelledby="fare-heading" hidden>
+    <div>
+      <p class="eyebrow">Vancouver · Mobi</p>
+      <h2 id="fare-heading">Does docking halfway save money?</h2>
+      <p>Compare one continuous ride with two rides of the same total length. After a confirmed return, you can start again right away.</p>
+      <div id="fare-controls">
+        <label>Bike
+          <select id="fare-bike"><option value="ebike">E-bike</option><option value="classic">Classic</option></select>
+        </label>
+        <label>First leg (min)<input id="fare-first" type="number" min="1" step="1" inputmode="numeric" value="20" required></label>
+        <label>Next leg (min)<input id="fare-second" type="number" min="1" step="1" inputmode="numeric" value="20" required></label>
+        <label><input type="checkbox" id="fare-tax" checked> Include estimated 5% tax</label>
+      </div>
+      <a href="#nearby">Check nearby bikes and return spaces ↑</a>
+    </div>
+    <div>
+      <p id="fare-result" class="notice" role="status"></p>
+      <table id="fare-table">
+        <caption id="fare-quote"></caption>
+        <thead><tr><th scope="col">Plan</th><th scope="col" id="fare-one"></th><th scope="col" id="fare-two"></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Pay Per Ride</th><td id="pay-one"></td><td id="pay-two"></td></tr>
+          <tr><th scope="row">Monthly Pass</th><td id="pass-one"></td><td id="pass-two"></td></tr>
+        </tbody>
+      </table>
+      <p class="hint">Excludes the <span id="fare-pass-fee"></span> pass fee per 30 days before tax.</p>
+      <p class="hint" id="fare-rules"></p>
+      <p class="hint"><a href="https://www.mobibikes.ca/en/offers-subscription">Mobi rates</a> · <a href="https://www.mobibikes.ca/en/terms-and-conditions">Rental terms</a> · Checked January 1, 2027. Enter whole minutes for one rider. Tax rounds once on each total. Individual charges may round differently. Inputs stay in this tab.</p>
     </div>
   </section>
 

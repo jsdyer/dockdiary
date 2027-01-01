@@ -419,3 +419,17 @@ details[open] summary{margin-bottom:1rem}
 @media(max-width:390px){
   .diary .intro .eyebrow{letter-spacing:.08em;font-size:.635rem;gap:.38rem}
 }
+
+/* Compare ride costs independently of the selected station and sample date. */
+#mobi-fares{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:1.25rem 2.4rem;margin-bottom:1.2rem}
+#mobi-fares>div{min-width:0;display:grid;align-content:start;gap:.75rem}
+#fare-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+#fare-controls label:first-child,#fare-controls label:last-child{grid-column:1/-1}
+#fare-controls label:last-child{display:flex;align-items:center;gap:.55rem;cursor:pointer;min-height:44px}
+#fare-tax{margin:0;min-height:0;width:1.25rem;height:1.25rem;accent-color:var(--forest)}
+#fare-result{font-size:1rem;font-weight:700}
+#fare-table{width:100%;border-collapse:collapse;font-size:clamp(.85rem,2vw,1rem);font-variant-numeric:tabular-nums}
+#fare-table caption{text-align:left;font-size:.84rem;color:var(--muted);padding-bottom:.3rem}
+#fare-table th,#fare-table td{border-bottom:1px solid var(--line);padding:.5rem .3rem;text-align:right}
+#fare-table th:first-child{text-align:left}
+#fare-table td{font-weight:700;white-space:nowrap;color:var(--forest)}

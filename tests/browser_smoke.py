@@ -48,6 +48,20 @@ def main():
     assert page.input_value('#day-from')=='0' and page.input_value('#day-to')=='1'
     page.select_option('#day-city','hunter-go')
     assert 'Hunter GO Centre' in page.inner_text('#day-bars')
+    page.goto(origin+'cities/vancouver/')
+    page.click('a[href*="mobi-fares"]')
+    page.wait_for_selector('#fare-link')
+    assert page.inner_text('#pay-one')=='$18.48' and page.inner_text('#pay-two')=='$20.58'
+    assert page.inner_text('#pass-one')==page.inner_text('#pass-two')=='$12.18'
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.locator('#mobi-fares').screenshot(path=screenshots/'vancouver-fares.png')
+    page.select_option('#fare-bike','classic')
+    page.uncheck('#fare-tax')
+    assert page.inner_text('#pass-one')=='$2.90' and page.inner_text('#pass-two')=='$0.00'
+    page.fill('#fare-first','')
+    assert page.is_hidden('#fare-table') and 'minutes' in page.inner_text('#fare-result')
+    page.fill('#fare-first','45')
+    assert page.inner_text('#pass-two')=='$4.35'
     page.set_viewport_size({'width':1440,'height':1000})
     page.goto(f'http://127.0.0.1:{server.server_port}/dockdiary/')
     page.locator('.station-result').first.wait_for()
@@ -93,6 +107,7 @@ def main():
       page.click('#latest')
     page.click('[data-network="sobi-hamilton"]')
     page.wait_for_function("document.querySelector('#location').textContent.includes('Hamilton')")
+    assert page.is_hidden('#mobi-fares') and page.is_hidden('#fare-link')
     page.click('[data-network="mobibikes"]')
     page.wait_for_function("document.querySelector('#location').textContent.includes('Vancouver')")
     page.select_option('#scope','world')

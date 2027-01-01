@@ -7,6 +7,8 @@ At Vancouver’s Second Beach on Christmas Day 2026, the north station showed 3 
 
 Start with a Canadian city guide. Search a street or sort by most bikes or return spaces. The diary shows six stations per page. Choose one, then select a six-hour period or all 24 hours to inspect samples. Hamilton’s saved history starts December 4, 2026. Choose a saved city to see the latest local check, how many reporting stations had a bike or return space, and when the retained window began. Each station links to its interactive weekday/hour history. Toronto and Montréal began with an actual capture on November 28, 2026. A saved reading is a sample and cannot establish how long a station stayed empty. For a current check, choose Fetch current availability. Download a diary to keep manual lookups.
 Try Morris Street in the Halifax Bird scooter map. Parking, riding zones and current listings are separate. The eight Bird city feeds have no saved vehicle history here.
+
+In Vancouver, choose Mobi ride costs. One 40-minute e-bike ride costs an estimated $18.48 including tax on Pay Per Ride. Dock after 20 minutes and start again for another 20 and the second unlock raises the total to $20.58. An existing Monthly Pass gives $12.18 in ride fees either way. Change to a classic bike to see the effect of a fresh 30-minute allowance.
 <!-- /coolcode:guide -->
 
 ## Two stations on one day
@@ -20,6 +22,14 @@ python3 scripts/preserve_day.py 981ef70b0759acf9029a7323a2cbf21850b0493b mobibik
 ```
 
 Append a record in `web/days/index.json` with the matching ID, city, location, two short literal excerpts of the station names and zero-based indices for the earlier and later checks. Check the local date, clock offset, service flags and labels against the original capture. Never change the meaning of a published ID. Run the build and browser checks below and commit both files together. The first entry opens on a fresh visit. Changing the saved example never makes a live request or replaces the working diary. The finder and the existing city and station links still use the rolling data.
+
+## Compare Vancouver ride fees
+
+[Does docking halfway save money?](https://coolcode.ca/dockdiary/?network=mobibikes#mobi-fares) Compare a single uninterrupted ride with two completed rentals for the same rider and bike type. Enter the two lengths as whole minutes. Check that the bike confirms a successful return before starting again. A pause with the rental still open counts toward the same ride. Nearby station readings cannot guarantee a return space or another bike.
+
+The [Mobi price list](https://www.mobibikes.ca/en/offers-subscription) and [rental terms](https://www.mobibikes.ca/en/terms-and-conditions) were checked January 1, 2027. The example uses a 5% tax estimate rounded to cents on each scenario subtotal. Separate charges can round differently. Only the standard Pay Per Ride and existing Monthly Pass usage fees are compared. Pass purchase, renewals and penalties are excluded. Each classic ride on an existing Monthly Pass gets a fresh 30 minutes. The e-bike rate on that pass applies from the first minute and stays constant past 30 minutes. The single ride must fit Mobi’s 16-hour rental limit.
+
+The rate example stays independent of capture dates, rider group size and operator feeds. Edits stay in the tab. To update rates, review Mobi’s public pages, change the cent values and included minutes in `web/mobi.mjs`, update the review date and explanation in `web/index.html`, and refresh the guide and tests. The scheduled station collector never changes fares.
 
 ## Find nearby stations
 

@@ -92,6 +92,8 @@ def city_guide(stage, base, name, path, setting, archive, stale_minutes):
         first = local_time(captures[0]['capturedAt'], zone)
         body += f'<p>{len(captures):,} captures in the retained window, from {escape(first)} to {escape(date)}. '
         body += 'Checks can be missed. A station can change between checks.</p>'
+    if setting['id'] == 'mobibikes':
+        body += '<p><a href="../../?network=mobibikes#mobi-fares">Compare Mobi ride costs with and without a stop</a></p>'
     if name == 'Hamilton':
         body += '<p><a href="../../scooters/?city=hamilton">Explore Bird scooter zones in Hamilton</a></p>'
     body += ('<table><thead><tr><th>Captured locally</th><th>Stations with bikes</th>'
